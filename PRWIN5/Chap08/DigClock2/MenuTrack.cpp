@@ -15,9 +15,8 @@
 
 #include "MenuTrack.h"
 
-#ifndef DigClock2_DEBUG
-#include <CHHI_vaDBG_hide.h> // Suppress/invalidate vaDBG macros, from now on
-#endif
+#define  vaDBG_MAX_LEVEL       DigClock2_DEBUG
+#include <CHHI_vaDBG_enter.h>  // obscure some vaDBG functions
 
 
 void CMenuPop_PlaySound::On_WM_INITMENUPOPUP(
@@ -129,6 +128,3 @@ void CMenuPop_PlaySound::On_WM_MENUSELECT(
 
 }
 
-#ifndef DigClock2_DEBUG
-#include <CHHI_vaDBG_show.h> // Now restore vaDBG macros
-#endif
