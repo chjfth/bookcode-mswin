@@ -5,23 +5,27 @@
 
 #undef NDEBUG // always enable assert()
 
-// This dedicated CHHI_DEBUG.h ensures that all CHHI headers receive 
-// these same macro values. Different CHHI debug macro values will
-// cause different .cpp to see different C++ template code.
+#pragma message( "CHHI Loaded: " __FILE__ ) 
 
-#define vaDBG_MAX_LEVEL 2 // use 3 to see most verbose vaDBG output
+// I suggest including this CHHI_DEBUG.h at *start* of all your .cpp files, 
+// so that all compile-units see the same set of CHHI debug macro values. 
+// This ensures that a specific CHHI module produces the same binary code
+// across all compile-units(because xxx_DEBUG macro value can influence
+// debug-code visibility).
 
-#define DigClock2_DEBUG
 
-#define Editbox_EnableKbdAdjustIntnum_DEBUG
-#define WinMultiMon_DEBUG
+// Concrete xxx_DEBUG macros for various CHHI libraries/modules (examples):
+#define DigClock2_DEBUG 2
 
-#define DlgTooltipEasy_DEBUG
+#define Editbox_EnableKbdAdjustIntnum_DEBUG 2
+#define WinMultiMon_DEBUG 2
 
-#define IPlaySound_mswin_DEBUG
+#define DlgTooltipEasy_DEBUG 2
 
-#define SimpleIni_DEBUG
-#define SimpleIniEx_DEBUG
-#define DataXIni_DEBUG
+#define IPlaySound_mswin_DEBUG 2
+
+#define SimpleIni_DEBUG 2
+#define SimpleIniEx_DEBUG 2
+#define DataXIni_DEBUG 2
 
 #endif

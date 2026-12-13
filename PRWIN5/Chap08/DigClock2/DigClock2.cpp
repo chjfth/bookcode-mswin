@@ -53,7 +53,6 @@ Since 2026.10: (v2.7)
 #include "resource.h"
 
 #include <vaDbgTs.h>
-//#include <vaDbgTs_util.h>
 #include <CHHI_vaDBG_is_vaDbgTs.h>
 
 #include <commdefs.h>
@@ -87,9 +86,8 @@ Since 2026.10: (v2.7)
 
 #pragma comment(linker,"/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
 
-#ifndef DigClock2_DEBUG
-#include <CHHI_vaDBG_hide.h> // Suppress/invalidate vaDBG macros, from now on
-#endif
+#define  vaDBG_MAX_LEVEL       DigClock2_DEBUG
+#include <CHHI_vaDBG_enter.h>  // obscure some vaDBG functions
 
 
 #define MY_TIMER_INTERVAL_1000ms 1000 // request exactly 1 seconds per WM_TIMER callback
@@ -1369,8 +1367,3 @@ bool CAppWin_StartCountDown(const TCHAR *cfghms) {
 	return gp.appwin->StartCountDown(cfghms);
 }
 
-
-
-#ifndef DigClock2_DEBUG
-#include <CHHI_vaDBG_show.h> // Now restore vaDBG macros
-#endif
