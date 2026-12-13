@@ -696,9 +696,23 @@ void Hide_CountdownCfg()
 	SetFocus(hwndMain); // so that user can use keyboard arrow to move hwndMain
 }
 
+
+void CAppWin::ShowTimeDueTooltip()
+{
+	// Show tooltip telling time-due walltime.
+	// Would show from left-bottom corner.
+
+	Sdring hms_due = HMS_after_seconds(m_seconds_remain);
+	POINT pt{ 0, -1 };
+	m_tooltip.Show(CTooltipSimple::Show_ClientPos, &pt,
+		_T("Time due @%s"), hms_due.c_str());
+}
+
 bool CAppWin::StartCountDown(const TCHAR *cfghms)
 {
 	m_winshaker.ShakeStop();
+
+	ShowTimeDueTooltip();
 
 	int seconds = HMS_to_Seconds(cfghms, true);
 	if (seconds < 0)
@@ -996,16 +1010,8 @@ void CAppWin::Cls_OnMouseMove(HWND hwnd, int x, int y, UINT keyFlags)
 		{
 			Show_CountdownCfg();
 
-			// Show tooltip telling time-due walltime.
-			// Would show from left-bottom corner.
-			//
 			if(m_seconds_remain>0)
-			{
-				Sdring hms_due = HMS_after_seconds(m_seconds_remain);
-				POINT pt {0, -1};
-				m_tooltip.Show(CTooltipSimple::Show_ClientPos, &pt, 
-					_T("Time due @%s"), hms_due.c_str());
-			}
+				ShowTimeDueTooltip();
 		}
 	}
 }
