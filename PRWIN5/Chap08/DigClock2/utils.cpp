@@ -23,9 +23,8 @@ using namespace ospath;
 
 #include <CHHI_vaDBG_is_vaDbgTs.h>
 
-#ifndef DigClock2_DEBUG
-#include <CHHI_vaDBG_hide.h> // Suppress/invalidate vaDBG macros, from now on
-#endif
+#define  vaDBG_MAX_LEVEL       DigClock2_DEBUG
+#include <CHHI_vaDBG_enter.h>  // obscure some vaDBG functions
 
 GlobalPtrs_st gp;
 
@@ -372,7 +371,7 @@ ChimePlay::PlayOnce(Purpose_et purpose, const TCHAR *pszSoundFile)
 		
 		if (pserr)
 		{
-			vaDBG1(_T("[DigClock2] ChimePlay::PlayOnce(): OpenSoundFile(\"%s\") fails with %s"),
+			vaDBG3(_T("[DigClock2] ChimePlay::PlayOnce(): OpenSoundFile(\"%s\") fails with %s"),
 				pszSoundFile, ITCS(pserr, IPlaySound::ReCode_itc));
 			m_soundfile.set_empty();
 			return pserr;
@@ -381,7 +380,7 @@ ChimePlay::PlayOnce(Purpose_et purpose, const TCHAR *pszSoundFile)
 		pserr = m_playsound->PlayOnce();
 		if (pserr)
 		{
-			vaDBG1(_T("[DigClock2] ChimePlay::PlayOnce(): PlayOnce(\"%s\") fails with %s"),
+			vaDBG3(_T("[DigClock2] ChimePlay::PlayOnce(): PlayOnce(\"%s\") fails with %s"),
 				pszSoundFile, ITCS(pserr, IPlaySound::ReCode_itc));
 			m_soundfile.set_empty();
 			return pserr;
@@ -416,7 +415,7 @@ void ChimePlay::RepeatOnce()
 
 		if (pserr)
 		{
-			vaDBG1(_T("[DigClock2] ChimePlay::RepeatOnce(): OpenSoundBin() fails with %s"),
+			vaDBG3(_T("[DigClock2] ChimePlay::RepeatOnce(): OpenSoundBin() fails with %s"),
 				ITCS(pserr, IPlaySound::ReCode_itc));
 			return;
 		}
@@ -572,12 +571,3 @@ void CAppWin::chime_list_SetValue(const Sdrings& chime_filepaths) // set value t
 	m_chime_list.SetValue(MergeFromSdrings(chime_filepaths, _T("\n"), _T(" \t")));
 }
 
-
-//////////////////////////////////////////////////////////////////////////
-
-
-
-
-#ifndef DigClock2_DEBUG
-#include <CHHI_vaDBG_show.h> // Now restore vaDBG macros
-#endif

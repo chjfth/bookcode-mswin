@@ -15,7 +15,7 @@
 
 
 // Concrete xxx_DEBUG macros for various CHHI libraries/modules (examples):
-#define DigClock2_DEBUG 2
+#define DigClock2_DEBUG 4
 
 #define Editbox_EnableKbdAdjustIntnum_DEBUG 2
 #define WinMultiMon_DEBUG 2

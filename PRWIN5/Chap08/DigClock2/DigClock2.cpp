@@ -321,7 +321,7 @@ bool CAppWin::ClientRectFromINI(HWND hwnd, RECT *prect)
 	RECT rectfix = mumo_PlaceRectInsideScreen(r);
 	if (rectfix != r)
 	{
-		vaDBG2(_T("DigClock2 client-area is outside of monitors, fix it from %s to %s"), 
+		vaDBG4(_T("DigClock2 client-area is outside of monitors, fix it from %s to %s"), 
 			RECTtext(r).c_str(), RECTtext(rectfix).c_str());
 		
 		my_MoveWindow_byClientRect(hwnd, rectfix);
@@ -378,7 +378,7 @@ class DelaySaveIniTimer : public CHwndTimer
 public:
 	virtual void TimerCallback() cxx11_override
 	{
-		vaDBG2(_T("[DigClock2] DelaySaveIniTimer triggered..."));
+		vaDBG4(_T("[DigClock2] DelaySaveIniTimer triggered..."));
 
 		gp.xini->SaveIni();
 	}
@@ -767,7 +767,7 @@ void CAppWin::do_CountdownDone(HWND hwnd, bool isAlert) // Time due
 		auto pserr = chimeplay.PlayOnce(ChimePlay::TimeDue, fullpath);
 		if (pserr)
 		{	
-			vaDBG1(_T("[INFO] Playing sound file '%s' failed. Fallback to playing default chime."));
+			vaDBG3(_T("[INFO] Playing sound file '%s' failed. Fallback to playing default chime."));
 			chimeplay.PlayOnce(ChimePlay::TimeDue, nullptr);
 		}
 	}
@@ -891,7 +891,7 @@ void CAppWin::Cls_OnSize(HWND hwnd, UINT state, int cx, int cy)
 	m_cxClient = cx;
 	m_cyClient = cy;
 
-	vaDBG2(_T("compare m_cxClient, m_iso_client_cx: %d vs %d"), m_cxClient, m_iso_client_cx);
+	vaDBG4(_T("compare m_cxClient, m_iso_client_cx: %d vs %d"), m_cxClient, m_iso_client_cx);
 	OnWinMoveSize(hwnd);
 }
 
@@ -1329,22 +1329,22 @@ LRESULT CAppWin::WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
 
 		if (chimeplay.IsPlaying())
 		{
-			vaDBG2(_T("[DigClock2] Got playSound-done. (stale, %s)"), ITCSnv(playdone, CPlaySound_u::PlayDone_itc));
+			vaDBG4(_T("[DigClock2] Got playSound-done. (stale, %s)"), ITCSnv(playdone, CPlaySound_u::PlayDone_itc));
 			return 0;
 		}
 		else
-			vaDBG2(_T("[DigClock2] Got playSound-done. (true, %s)"), ITCSnv(playdone, CPlaySound_u::PlayDone_itc));
+			vaDBG4(_T("[DigClock2] Got playSound-done. (true, %s)"), ITCSnv(playdone, CPlaySound_u::PlayDone_itc));
 
 		if (m_winshaker.IsTicking())
 		{
-			vaDBG2(_T(". Window is still shaking, so the chime should repeat."));
+			vaDBG4(_T(". Window is still shaking, so the chime should repeat."));
 			chimeplay.RepeatOnce();
 		}
 		else if (chimeplay.GetPurpose() == ChimePlay::SndPreview)
 		{
 			if (playdone == CPlaySound_u::PlayDone_Success)
 			{
-				vaDBG2(_T(". User is previewing sound, so the chime should repeat."));
+				vaDBG4(_T(". User is previewing sound, so the chime should repeat."));
 				chimeplay.RepeatOnce();
 			}
 		}
