@@ -108,7 +108,7 @@ Since 2026.10: (v2.7)
 HINSTANCE g_hInstance;
 
 #define INI_SECNAME _T("cfg")
-#define INI_SECNAME_LISTS _T("file_lists")
+#define INI_SECNAME_file_list _T("file_list")
 
 const int g_init_client_cx = 188; // Default main-window client-area size(96dpi pixels)
 
@@ -235,7 +235,7 @@ void CAppWin::_ctor()
 	MK_DATA_AutoSaveINI(bool, m_is_playsound, "PlaySoundOnTimeDue", true);
 	MK_DATA_AutoSaveINI(Sdring, m_playsound_filepath, "PlaySoundFilepath", _T(""));
 
-	MK_DATA_AutoSaveINI_secname(Sdring, m_chime_list, INI_SECNAME_LISTS, "chime_list", _T(""));
+	MK_DATA_AutoSaveINI_secname(Sdring, m_chime_list, INI_SECNAME_file_list, "chime_list", _T(""));
 	// -- chime(.wav/.mp3) filepaths separated by \n.
 
 	// The following two: I do NOT apply auto-save on them.
